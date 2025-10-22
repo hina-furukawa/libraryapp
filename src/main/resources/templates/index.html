@@ -4,16 +4,62 @@
     <meta charset="UTF-8">
     <title>図書館管理アプリ</title>
     <style>
-        body { font-family: Arial; background-color: #f4f8fb; width: 80%; margin: 40px auto; }
-        h2 { text-align: center; color: #2c3e50; }
-        form { text-align: center; margin-bottom: 20px; }
-        input, button { padding: 8px; margin: 4px; border-radius: 6px; border: 1px solid #ccc; }
-        button { background-color: #3498db; color: white; border: none; cursor: pointer; }
-        button:hover { background-color: #2980b9; }
-        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
-        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: center; }
-        th { background-color: #ecf0f1; }
-        a { color: #3498db; text-decoration: none; }
+        body { 
+            font-family: Arial;
+            background-color: #f4f8fb;
+            width: 80%; margin: 40px auto;
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input, button {
+            padding: 4px;
+            margin: 4px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .delete {
+            background-color: #e3687B;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .delete:hover {
+            background-color: #b85564;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #ecf0f1;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
@@ -32,7 +78,18 @@
             <td th:text="${book.title}"></td>
             <td th:text="${book.author}"></td>
             <td th:text="${book.status}"></td>
-            <td><a th:href="@{/toggle/{id}(id=${book.id})}">貸出/返却</a></td>
+            <td>
+                <form th:action="@{/checkout/{id}(id=${book.id})}" method="post" style="display:inline">
+                    <button type="submit" th:disabled="${book.status == '貸出中'}">貸出</button>
+                </form>
+                <form th:action="@{/return/{id}(id=${book.id})}" method="post" style="display:inline">
+                    <button type="submit" th:disabled="${book.status == '貸出可'}">返却</button>
+                </form>
+                <form th:action="@{/delete/{id}(id=${book.id})}" method="post" style="display:inline">
+                    <button class="delete" type="submit" onclick="return confirm('本当に削除しますか？');">削除</button>
+                </form>
+            </td>
+
         </tr>
     </table>
 </body>
