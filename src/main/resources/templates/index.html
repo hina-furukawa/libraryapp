@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>図書館管理アプリ</title>
+    <style>
+        body { font-family: Arial; background-color: #f4f8fb; width: 80%; margin: 40px auto; }
+        h2 { text-align: center; color: #2c3e50; }
+        form { text-align: center; margin-bottom: 20px; }
+        input, button { padding: 8px; margin: 4px; border-radius: 6px; border: 1px solid #ccc; }
+        button { background-color: #3498db; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #2980b9; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: center; }
+        th { background-color: #ecf0f1; }
+        a { color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h2>図書館管理アプリ</h2>
+
+    <form action="/add" method="post">
+        タイトル: <input name="title" required>
+        著者: <input name="author" required>
+        <button type="submit">登録</button>
+    </form>
+
+    <table>
+        <tr><th>ID</th><th>タイトル</th><th>著者</th><th>ステータス</th><th>操作</th></tr>
+        <tr th:each="book : ${books}">
+            <td th:text="${book.id}"></td>
+            <td th:text="${book.title}"></td>
+            <td th:text="${book.author}"></td>
+            <td th:text="${book.status}"></td>
+            <td><a th:href="@{/toggle/{id}(id=${book.id})}">貸出/返却</a></td>
+        </tr>
+    </table>
+</body>
+</html>
